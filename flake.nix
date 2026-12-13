@@ -60,6 +60,12 @@
             src = pkgs.lib.cleanSource ./.;
             cargoLock.lockFile = ./Cargo.lock;
             env.NIX_CFLAGS_COMPILE = "-std=gnu17";
+
+            nativeBuildInputs = [ pkgs.pkg-config ];
+            buildInputs = [
+              pkgs.aws-lc
+              pkgs.oniguruma
+            ];
           };
       }
     );
